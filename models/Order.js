@@ -4,7 +4,6 @@ const orderSchema = new mongoose.Schema(
   {
     orderId: {
       type: String,
-      required: true,
       unique: true,
     },
     user: {
@@ -13,8 +12,15 @@ const orderSchema = new mongoose.Schema(
       required: true,
     },
     customer: {
-      type: String,
-      required: true,
+      name: {
+        type: String,
+        required: true,
+      },
+      email: {
+        type: String,
+        required: true,
+      },
+      phone: String,
     },
     service: {
       type: String,
@@ -22,7 +28,7 @@ const orderSchema = new mongoose.Schema(
       enum: [
         "Printing & Branding",
         "Food Delivery",
-        "Recruitment",
+        "Recruitment & Hiring",
         "Real Estate",
         "Wedding Planning",
         "Spa & Wellness",
@@ -48,8 +54,8 @@ const orderSchema = new mongoose.Schema(
       min: [0, "Price cannot be negative"],
     },
     date: {
-      type: String,
-      required: true,
+      type: Date,
+      default: Date.now,
     },
     // Service-specific fields
     dimensions: String, // For Printing

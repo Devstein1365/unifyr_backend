@@ -5,6 +5,9 @@ import Order from "../models/Order.js";
 // @access  Protected
 export const createOrder = async (req, res) => {
   try {
+    console.log("📦 Creating order with data:", req.body);
+    console.log("👤 User:", req.user.name, req.user.email);
+
     const {
       service,
       type,
@@ -21,14 +24,16 @@ export const createOrder = async (req, res) => {
 
     // Validate required fields
     if (!service || !type || !quantity || !price) {
+      console.log("❌ Missing required fields");
       return res.status(400).json({
         success: false,
         message: "Please provide service, type, quantity, and price",
+        received: { service, type, quantity, price },
       });
     }
 
-    // Create order with user info
-    const order = await Order.create({
+    // Create order data
+    const orderData = {
       user: req.user._id,
       customer: {
         name: req.user.name,
@@ -40,13 +45,22 @@ export const createOrder = async (req, res) => {
       quantity,
       price,
       notes: notes || "",
-      printType,
-      material,
-      deliveryTime,
-      salaryRange,
-      propertyType,
-      budget,
-    });
+    };
+
+    // Add service-specific fields only if they exist
+    if (printType) orderData.printType = printType;
+    if (material) orderData.material = material;
+    if (deliveryTime) orderData.deliveryTime = deliveryTime;
+    if (salaryRange) orderData.salaryRange = salaryRange;
+    if (propertyType) orderData.propertyType = propertyType;
+    if (budget) orderData.budget = budget;
+
+    console.log("💾 Saving order:", orderData);
+
+    // Create order with user info
+    const order = await Order.create(orderData);
+
+    console.log("✅ Order created successfully:", order.orderId);
 
     res.status(201).json({
       success: true,
@@ -54,7 +68,8 @@ export const createOrder = async (req, res) => {
       order,
     });
   } catch (error) {
-    console.error("Error creating order:", error);
+    console.error("❌ Error creating order:", error.message);
+    console.error("Full error:", error);
     res.status(500).json({
       success: false,
       message: "Failed to create order",
