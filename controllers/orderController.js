@@ -5,9 +5,6 @@ import Order from "../models/Order.js";
 // @access  Protected
 export const createOrder = async (req, res) => {
   try {
-    console.log("📦 Creating order with data:", req.body);
-    console.log("👤 User:", req.user.name, req.user.email);
-
     const {
       service,
       type,
@@ -22,9 +19,7 @@ export const createOrder = async (req, res) => {
       budget,
     } = req.body;
 
-    // Validate required fields
     if (!service || !type || !quantity || !price) {
-      console.log("❌ Missing required fields");
       return res.status(400).json({
         success: false,
         message: "Please provide service, type, quantity, and price",
@@ -32,7 +27,6 @@ export const createOrder = async (req, res) => {
       });
     }
 
-    // Create order data
     const orderData = {
       user: req.user._id,
       customer: {
@@ -47,7 +41,6 @@ export const createOrder = async (req, res) => {
       notes: notes || "",
     };
 
-    // Add service-specific fields only if they exist
     if (printType) orderData.printType = printType;
     if (material) orderData.material = material;
     if (deliveryTime) orderData.deliveryTime = deliveryTime;
@@ -55,12 +48,7 @@ export const createOrder = async (req, res) => {
     if (propertyType) orderData.propertyType = propertyType;
     if (budget) orderData.budget = budget;
 
-    console.log("💾 Saving order:", orderData);
-
-    // Create order with user info
     const order = await Order.create(orderData);
-
-    console.log("✅ Order created successfully:", order.orderId);
 
     res.status(201).json({
       success: true,
@@ -68,8 +56,7 @@ export const createOrder = async (req, res) => {
       order,
     });
   } catch (error) {
-    console.error("❌ Error creating order:", error.message);
-    console.error("Full error:", error);
+    console.error("Error creating order:", error);
     res.status(500).json({
       success: false,
       message: "Failed to create order",
@@ -152,7 +139,6 @@ export const updateOrder = async (req, res) => {
       });
     }
 
-    // Check if user owns the order
     if (order.user.toString() !== req.user._id.toString()) {
       return res.status(403).json({
         success: false,
@@ -194,7 +180,6 @@ export const deleteOrder = async (req, res) => {
       });
     }
 
-    // Check if user owns the order
     if (order.user.toString() !== req.user._id.toString()) {
       return res.status(403).json({
         success: false,
@@ -235,7 +220,6 @@ export const getInvoice = async (req, res) => {
       });
     }
 
-    // Check if user owns the order
     if (order.user._id.toString() !== req.user._id.toString()) {
       return res.status(403).json({
         success: false,

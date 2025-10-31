@@ -1,4 +1,3 @@
-# Environment variables (NEVER commit this!)
 .env
 .env.local
 .env.production

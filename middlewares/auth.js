@@ -1,23 +1,18 @@
 import jwt from "jsonwebtoken";
 import User from "../models/User.js";
 
-// Protect routes - verify JWT token
 export const protect = async (req, res, next) => {
   let token;
 
-  // Check if token exists in Authorization header
   if (
     req.headers.authorization &&
     req.headers.authorization.startsWith("Bearer")
   ) {
     try {
-      // Get token from header (Bearer TOKEN)
       token = req.headers.authorization.split(" ")[1];
 
-      // Verify token
       const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
-      // Get user from token (exclude password)
       req.user = await User.findById(decoded.id).select("-password");
 
       if (!req.user) {
@@ -40,7 +35,6 @@ export const protect = async (req, res, next) => {
   }
 };
 
-// Admin only middleware
 export const admin = (req, res, next) => {
   if (req.user && req.user.role === "admin") {
     next();
@@ -49,9 +43,8 @@ export const admin = (req, res, next) => {
   }
 };
 
-// Generate JWT token
 export const generateToken = (id) => {
   return jwt.sign({ id }, process.env.JWT_SECRET, {
-    expiresIn: "30d", // Token expires in 30 days
+    expiresIn: "30d",
   });
 };

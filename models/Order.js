@@ -81,10 +81,8 @@ const orderSchema = new mongoose.Schema(
   }
 );
 
-// Auto-generate order ID before saving
 orderSchema.pre("save", async function (next) {
   if (!this.orderId) {
-    // Generate order ID like ORD-001, ORD-002, etc.
     const count = await mongoose.model("Order").countDocuments();
     this.orderId = `ORD-${String(count + 1).padStart(3, "0")}`;
   }

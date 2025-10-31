@@ -8,7 +8,6 @@ export const register = async (req, res) => {
   try {
     const { name, email, password } = req.body;
 
-    // Validation
     if (!name || !email || !password) {
       return res.status(400).json({ message: "Please provide all fields" });
     }
@@ -19,18 +18,15 @@ export const register = async (req, res) => {
         .json({ message: "Password must be at least 6 characters" });
     }
 
-    // Check if user already exists
     const userExists = await User.findOne({ email });
     if (userExists) {
       return res.status(400).json({ message: "User already exists" });
     }
 
-    // Prevent admin email registration
     if (email === "admin@unifyr.com") {
       return res.status(400).json({ message: "This email is reserved" });
     }
 
-    // Create user
     const user = await User.create({
       name,
       email,
@@ -64,26 +60,22 @@ export const login = async (req, res) => {
   try {
     const { email, password } = req.body;
 
-    // Validation
     if (!email || !password) {
       return res
         .status(400)
         .json({ message: "Please provide email and password" });
     }
 
-    // Check for user (include password for comparison)
     const user = await User.findOne({ email }).select("+password");
 
     if (!user) {
       return res.status(401).json({ message: "Invalid credentials" });
     }
 
-    // Check if account is active
     if (!user.isActive) {
       return res.status(401).json({ message: "Account is deactivated" });
     }
 
-    // Check password
     const isMatch = await user.matchPassword(password);
 
     if (!isMatch) {
@@ -196,14 +188,12 @@ export const changePassword = async (req, res) => {
 
     const user = await User.findById(req.user._id).select("+password");
 
-    // Verify current password
     const isMatch = await user.matchPassword(currentPassword);
 
     if (!isMatch) {
       return res.status(401).json({ message: "Current password is incorrect" });
     }
 
-    // Update password
     user.password = newPassword;
     await user.save();
 
@@ -234,19 +224,16 @@ export const resetPassword = async (req, res) => {
       return res.status(404).json({ message: "User not found" });
     }
 
-    // Generate temporary password
     const tempPassword = "Unifyr" + Math.random().toString(36).slice(-6);
 
-    // Update password
     user.password = tempPassword;
     await user.save();
 
-    // In production, send email here
-    // For now, return the temp password
+    // TODO: Send email with temp password in production
     res.json({
       success: true,
       message: "Password reset successful",
-      tempPassword, // Remove this in production
+      tempPassword,
     });
   } catch (error) {
     console.error(error);

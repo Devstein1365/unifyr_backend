@@ -3,18 +3,15 @@ import dotenv from "dotenv";
 import cors from "cors";
 import connectDB from "../config/db.js";
 
-// Load environment variables
 dotenv.config();
-
-// Connect to MongoDB
 connectDB();
 
 const app = express();
 
-// Middleware
-app.use(cors()); // Enable CORS for frontend
-app.use(express.json({ limit: "50mb" })); // Parse JSON bodies with 50MB limit
-app.use(express.urlencoded({ extended: true, limit: "50mb" })); // Parse URL-encoded bodies with 50MB limit
+// Allow cross-origin requests from frontend
+app.use(cors());
+app.use(express.json({ limit: "50mb" }));
+app.use(express.urlencoded({ extended: true, limit: "50mb" }));
 
 // Basic route
 app.get("/", (req, res) => {
@@ -25,7 +22,6 @@ app.get("/", (req, res) => {
   });
 });
 
-// Health check route
 app.get("/api/health", (req, res) => {
   res.json({
     status: "OK",
@@ -34,17 +30,13 @@ app.get("/api/health", (req, res) => {
   });
 });
 
-// Import routes
 import authRoutes from "../routes/authRoutes.js";
 import orderRoutes from "../routes/orderRoutes.js";
 import adminRoutes from "../routes/adminRoutes.js";
-
-// Routes
 app.use("/api/auth", authRoutes);
 app.use("/api/orders", orderRoutes);
 app.use("/api/admin", adminRoutes);
 
-// Error handling middleware
 app.use((err, req, res, next) => {
   console.error(err.stack);
   res.status(500).json({
@@ -53,7 +45,6 @@ app.use((err, req, res, next) => {
   });
 });
 
-// 404 handler
 app.use((req, res) => {
   res.status(404).json({
     message: "Route not found",
