@@ -1,0 +1,142 @@
+{
+  "client": "Thunder Client",
+  "collectionName": "Unifyr API Tests",
+  "dateExported": "2025-10-31",
+  "version": "1.1",
+  "folders": [],
+  "requests": [
+    {
+      "_id": "req_health_check",
+      "colId": "unifyr_collection",
+      "name": "Health Check",
+      "url": "http://localhost:3500/api/health",
+      "method": "GET",
+      "sortNum": 10000,
+      "headers": [],
+      "tests": []
+    },
+    {
+      "_id": "req_register",
+      "colId": "unifyr_collection",
+      "name": "1. Register User",
+      "url": "http://localhost:3500/api/auth/register",
+      "method": "POST",
+      "sortNum": 20000,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"Test User\",\n  \"email\": \"testuser@example.com\",\n  \"password\": \"password123\"\n}",
+        "form": []
+      },
+      "tests": []
+    },
+    {
+      "_id": "req_login",
+      "colId": "unifyr_collection",
+      "name": "2. Login User",
+      "url": "http://localhost:3500/api/auth/login",
+      "method": "POST",
+      "sortNum": 30000,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"email\": \"testuser@example.com\",\n  \"password\": \"password123\"\n}",
+        "form": []
+      },
+      "tests": []
+    },
+    {
+      "_id": "req_get_me",
+      "colId": "unifyr_collection",
+      "name": "3. Get Current User",
+      "url": "http://localhost:3500/api/auth/me",
+      "method": "GET",
+      "sortNum": 40000,
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{token}}"
+        }
+      ],
+      "tests": []
+    },
+    {
+      "_id": "req_update_profile",
+      "colId": "unifyr_collection",
+      "name": "4. Update Profile",
+      "url": "http://localhost:3500/api/auth/profile",
+      "method": "PUT",
+      "sortNum": 50000,
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{token}}"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"Updated User Name\",\n  \"phone\": \"+1234567890\",\n  \"address\": \"123 Main Street\",\n  \"city\": \"New York\",\n  \"country\": \"USA\",\n  \"bio\": \"Software Developer\"\n}",
+        "form": []
+      },
+      "tests": []
+    },
+    {
+      "_id": "req_change_password",
+      "colId": "unifyr_collection",
+      "name": "5. Change Password",
+      "url": "http://localhost:3500/api/auth/password",
+      "method": "PUT",
+      "sortNum": 60000,
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{token}}"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"currentPassword\": \"password123\",\n  \"newPassword\": \"newpassword456\"\n}",
+        "form": []
+      },
+      "tests": []
+    },
+    {
+      "_id": "req_reset_password",
+      "colId": "unifyr_collection",
+      "name": "6. Reset Password (Forgot)",
+      "url": "http://localhost:3500/api/auth/reset-password",
+      "method": "POST",
+      "sortNum": 70000,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"email\": \"testuser@example.com\"\n}",
+        "form": []
+      },
+      "tests": []
+    }
+  ]
+}
