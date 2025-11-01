@@ -1,6 +1,8 @@
+# Environment files (keep .env.example)
 .env
 .env.local
 .env.production
+.env.development
 
 # Dependencies
 node_modules/
@@ -28,3 +30,7 @@ build/
 
 # Uploads (if storing files locally)
 uploads/
+
+# Test coverage
+coverage/
+.nyc_output/
