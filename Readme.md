@@ -1,49 +1,51 @@
-<div align="center">
-  
-  # Unifyr Backend API
-  
-  ### RESTful API for Multi-Service Platform
-  
-  A robust Node.js/Express backend API supporting authentication, order management, and admin operations for a multi-service platform.
+# Unifyr Backend
 
-[![Node.js](https://img.shields.io/badge/Node.js-18+-339933?logo=node.js)](https://nodejs.org/)
-[![Express](https://img.shields.io/badge/Express-5.1.0-000000?logo=express)](https://expressjs.com/)
-[![MongoDB](https://img.shields.io/badge/MongoDB-8.19.2-47A248?logo=mongodb)](https://www.mongodb.com/)
-[![JWT](https://img.shields.io/badge/JWT-Auth-000000?logo=json-web-tokens)](https://jwt.io/)
-[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+The backend API powering **Unifyr**, a multi-service business platform that brings different service categories into one unified customer experience.
 
-</div>
+Built with Node.js, Express.js and MongoDB, this REST API handles user authentication, customer profiles, service orders, invoice operations and administrative management.
 
----
+The backend provides the data and business logic consumed by the Unifyr frontend, supporting services such as Printing & Branding, Food Delivery, Recruitment, Real Estate, Wedding Planning, and Spa & Wellness.
 
-## 🚀 Features
+## Related Repository
 
-- 🔐 **JWT Authentication** - Secure token-based authentication with 30-day expiration
-- 👤 **User Management** - Registration, login, profile updates, password change
-- 📦 **Order System** - CRUD operations for orders with service-specific fields
-- 👨‍💼 **Admin Panel** - Dashboard statistics, order management, user management
-- 🗄️ **MongoDB Integration** - Mongoose ODM with schema validation
-- 🔒 **Password Hashing** - bcrypt with 10 rounds for secure password storage
-- 🌐 **CORS Enabled** - Ready for frontend integration
-- 📄 **Auto-generated Order IDs** - Sequential order numbers (ORD-001, ORD-002, etc.)
-- 🖼️ **Base64 File Upload** - Support for profile pictures up to 50MB
+- [Unifyr Frontend](https://github.com/Devstein1365/unifyr_frontend)
+- [Unifyr Backend](https://github.com/Devstein1365/unifyr_backend)
 
----
+## Core Capabilities
 
-## 🛠️ Tech Stack
+- User registration and authentication
+- JWT-based protected routes
+- Customer profile management
+- Service-specific order management
+- Order tracking and status management
+- Invoice data generation
+- Administrative dashboard operations
+- Role-based access control
+- MongoDB database integration
 
-| Technology | Version | Purpose               |
-| ---------- | ------- | --------------------- |
-| Node.js    | 18+     | Runtime Environment   |
-| Express    | 5.1.0   | Web Framework         |
-| MongoDB    | Atlas   | Database              |
-| Mongoose   | 8.19.2  | ODM                   |
-| JWT        | 9.0.2   | Authentication        |
-| bcryptjs   | 3.0.2   | Password Hashing      |
-| CORS       | 2.8.5   | Cross-Origin Requests |
-| dotenv     | 17.2.3  | Environment Variables |
+## Technology Stack
 
----
+- Node.js
+- Express.js
+- MongoDB
+- Mongoose
+- JSON Web Tokens
+- bcryptjs
+
+## Architecture
+
+The application follows a client-server architecture:
+
+1. The React frontend sends HTTP requests to the backend API.
+2. Express.js routes requests to the appropriate controllers.
+3. Controllers execute application logic and interact with MongoDB through Mongoose.
+4. The API returns structured responses to the frontend.
+
+## Project Structure
+
+The backend is organized into routes, controllers, models, middleware, configuration and utility scripts to separate API routing, business logic, data management and authentication concerns.
+
+
 
 ## 📋 Prerequisites
 
