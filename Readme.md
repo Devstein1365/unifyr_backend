@@ -463,12 +463,12 @@ This project is licensed under the MIT License.
 
 ## 📞 Support
 
-For support, email your-email@example.com or open an issue in the repository.
+For support, email ogagospel9@gmail.com or open an issue in the repository.
 
 ---
 
 <div align="center">
   Made with ❤️ by Your Team
   
-  [Frontend Repo](https://github.com/your-frontend-repo) • [Documentation](https://docs.your-website.com) • [Report Bug](https://github.com/your-repo/issues)
+  [Frontend Repo](https://github.com/Devstein1365/unifyr_frontend) • [Report Bug](https://github.com/your-repo/issues)
 </div>
